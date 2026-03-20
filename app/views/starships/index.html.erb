@@ -1,2 +1,32 @@
-<h1>Starships#index</h1>
-<p>Find me in app/views/starships/index.html.erb</p>
+<h1 class="page-title">Starships</h1>
+
+<form action="<%= starships_path %>" method="get" class="row g-2 mb-4">
+  <div class="col-md-10">
+    <input type="text" name="q" value="<%= params[:q] %>"
+      placeholder="Search by name or model..." class="form-control sw-input">
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn-sw w-100">Search</button>
+  </div>
+</form>
+
+<div class="row">
+  <% @starships.each do |ship| %>
+    <div class="col-md-6 col-lg-4">
+      <%= link_to starship_path(ship), class: "sw-card" do %>
+        <div class="card-name"><%= ship.name %></div>
+        <div class="card-meta"><%= ship.model %></div>
+        <div class="card-meta mt-1">
+          <span class="badge-sw"><%= ship.starship_class %></span>
+          <% if ship.hyperdrive_rating.present? && ship.hyperdrive_rating != "unknown" %>
+            &nbsp; Hyperdrive: Class <%= ship.hyperdrive_rating %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+  <%= paginate @starships %>
+</div>

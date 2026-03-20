@@ -1,2 +1,47 @@
-<h1>Starships#show</h1>
-<p>Find me in app/views/starships/show.html.erb</p>
+<div class="mb-3">
+  <%= link_to "← Back to Starships", starships_path, class: "btn-sw-outline" %>
+</div>
+
+<h1 class="page-title"><%= @starship.name %></h1>
+<p style="color: var(--sw-muted); margin-top: -1rem; margin-bottom: 1.5rem;"><%= @starship.model %></p>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">TECHNICAL SPECS</h5>
+      <% [
+        ["Class", @starship.starship_class],
+        ["Manufacturer", @starship.manufacturer],
+        ["Length", "#{@starship.length} m"],
+        ["Crew", @starship.crew],
+        ["Passengers", @starship.passengers],
+        ["Hyperdrive Rating", @starship.hyperdrive_rating],
+        ["MGLT", @starship.mglt],
+        ["Cargo Capacity", "#{@starship.cargo_capacity} kg"],
+        ["Consumables", @starship.consumables],
+        ["Cost", @starship.cost_in_credits != "unknown" ? "#{@starship.cost_in_credits} credits" : "Unknown"]
+      ].each do |label, value| %>
+        <div class="row mb-2">
+          <div class="col-5"><span class="detail-label"><%= label %></span></div>
+          <div class="col-7"><span class="detail-value"><%= value.presence || "—" %></span></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">APPEARS IN</h5>
+      <% if @starship.films.any? %>
+        <% @starship.films.order(:episode_id).each do |film| %>
+          <%= link_to film_path(film), class: "sw-card mb-2" do %>
+            <div class="card-name">Episode <%= film.episode_id %>: <%= film.title %></div>
+            <div class="card-meta"><%= film.release_date %></div>
+          <% end %>
+        <% end %>
+      <% else %>
+        <p style="color: var(--sw-muted);">No film appearances recorded.</p>
+      <% end %>
+    </div>
+  </div>
+</div>
