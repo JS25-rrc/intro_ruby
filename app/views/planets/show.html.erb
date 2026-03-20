@@ -1,2 +1,43 @@
-<h1>Planets#show</h1>
-<p>Find me in app/views/planets/show.html.erb</p>
+<div class="mb-3">
+  <%= link_to "← Back to Planets", planets_path, class: "btn-sw-outline" %>
+</div>
+
+<h1 class="page-title"><%= @planet.name %></h1>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">PLANETARY DATA</h5>
+      <% [
+        ["Climate", @planet.climate],
+        ["Terrain", @planet.terrain],
+        ["Population", @planet.population],
+        ["Diameter", "#{@planet.diameter} km"],
+        ["Rotation Period", "#{@planet.rotation_period} hrs"],
+        ["Orbital Period", "#{@planet.orbital_period} days"],
+        ["Gravity", @planet.gravity],
+        ["Surface Water", @planet.surface_water != "unknown" ? "#{@planet.surface_water}%" : "Unknown"]
+      ].each do |label, value| %>
+        <div class="row mb-2">
+          <div class="col-5"><span class="detail-label"><%= label %></span></div>
+          <div class="col-7"><span class="detail-value"><%= value.presence || "—" %></span></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">
+        KNOWN RESIDENTS (<%= @planet.people.count %>)
+      </h5>
+      <% if @planet.people.any? %>
+        <% @planet.people.order(:name).each do |person| %>
+          <%= link_to person.name, person_path(person), class: "btn-sw-outline mb-2 me-1" %>
+        <% end %>
+      <% else %>
+        <p style="color: var(--sw-muted);">No known residents.</p>
+      <% end %>
+    </div>
+  </div>
+</div>
