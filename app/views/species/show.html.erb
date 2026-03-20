@@ -1,2 +1,43 @@
-<h1>Species#show</h1>
-<p>Find me in app/views/species/show.html.erb</p>
+<div class="mb-3">
+  <%= link_to "← Back to Species", species_index_path, class: "btn-sw-outline" %>
+</div>
+
+<h1 class="page-title"><%= @species.name %></h1>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">SPECIES DATA</h5>
+      <% [
+        ["Classification", @species.classification],
+        ["Designation", @species.designation],
+        ["Language", @species.language],
+        ["Avg Height", "#{@species.average_height} cm"],
+        ["Avg Lifespan", "#{@species.average_lifespan} yrs"],
+        ["Eye Colors", @species.eye_colors],
+        ["Hair Colors", @species.hair_colors],
+        ["Skin Colors", @species.skin_colors]
+      ].each do |label, value| %>
+        <div class="row mb-2">
+          <div class="col-5"><span class="detail-label"><%= label %></span></div>
+          <div class="col-7"><span class="detail-value"><%= value.presence || "—" %></span></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">
+        KNOWN MEMBERS (<%= @species.people.count %>)
+      </h5>
+      <% if @species.people.any? %>
+        <% @species.people.order(:name).each do |person| %>
+          <%= link_to person.name, person_path(person), class: "btn-sw-outline mb-2 me-1" %>
+        <% end %>
+      <% else %>
+        <p style="color: var(--sw-muted);">No known members.</p>
+      <% end %>
+    </div>
+  </div>
+</div>
