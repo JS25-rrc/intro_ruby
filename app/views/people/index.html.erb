@@ -1,2 +1,48 @@
-<h1>People#index</h1>
-<p>Find me in app/views/people/index.html.erb</p>
+<h1 class="page-title">Characters</h1>
+
+<form action="<%= people_path %>" method="get" class="row g-2 mb-4">
+  <div class="col-md-5">
+    <input type="text" name="q" value="<%= params[:q] %>"
+      placeholder="Search characters..." class="form-control sw-input">
+  </div>
+  <div class="col-md-5">
+    <select name="species_id" class="form-select sw-input">
+      <option value="">All Species</option>
+      <% @species_list.each do |s| %>
+        <option value="<%= s.id %>" <%= 'selected' if params[:species_id] == s.id.to_s %>><%= s.name %></option>
+      <% end %>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn-sw w-100">Search</button>
+  </div>
+</form>
+
+<p style="color: var(--sw-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+  Showing <%= @people.total_count %> character<%= @people.total_count == 1 ? '' : 's' %>
+</p>
+
+<div class="row">
+  <% @people.each do |person| %>
+    <div class="col-md-6 col-lg-4">
+      <%= link_to person_path(person), class: "sw-card" do %>
+        <div class="card-name"><%= person.name %></div>
+        <div class="card-meta">
+          <% if person.species.present? %>
+            <span class="badge-sw"><%= person.species.name %></span>
+          <% end %>
+          <% if person.planet.present? %>
+            &nbsp; &#127757; <%= person.planet.name %>
+          <% end %>
+        </div>
+        <div class="card-meta mt-1">
+          Gender: <%= person.gender %> &middot; Born: <%= person.birth_year %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+  <%= paginate @people %>
+</div>

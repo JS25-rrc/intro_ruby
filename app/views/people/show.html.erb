@@ -1,2 +1,82 @@
-<h1>People#show</h1>
-<p>Find me in app/views/people/show.html.erb</p>
+<div class="mb-3">
+  <%= link_to "← Back to Characters", people_path, class: "btn-sw-outline" %>
+</div>
+
+<h1 class="page-title"><%= @person.name %></h1>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">BIOGRAPHICAL DATA</h5>
+      <% [
+        ["Birth Year", @person.birth_year],
+        ["Gender", @person.gender],
+        ["Height", @person.height != "unknown" ? "#{@person.height} cm" : "Unknown"],
+        ["Mass", @person.mass != "unknown" ? "#{@person.mass} kg" : "Unknown"],
+        ["Hair Color", @person.hair_color],
+        ["Eye Color", @person.eye_color],
+        ["Skin Color", @person.skin_color]
+      ].each do |label, value| %>
+        <div class="row mb-2">
+          <div class="col-5"><span class="detail-label"><%= label %></span></div>
+          <div class="col-7"><span class="detail-value"><%= value.presence || "—" %></span></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="detail-box">
+      <h5 style="color: #fff; font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">ORIGIN</h5>
+      <% if @person.planet.present? %>
+        <div class="detail-label">Homeworld</div>
+        <%= link_to @person.planet.name, planet_path(@person.planet), class: "btn-sw-outline mt-1 mb-3" %>
+      <% else %>
+        <p style="color: var(--sw-muted);">Homeworld unknown</p>
+      <% end %>
+
+      <% if @person.species.present? %>
+        <div class="detail-label mt-2">Species</div>
+        <%= link_to @person.species.name, species_path(@person.species), class: "btn-sw-outline mt-1" %>
+      <% else %>
+        <p style="color: var(--sw-muted); margin-top: 0.5rem;">Species: Human (assumed)</p>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% if @person.films.any? %>
+  <hr class="section-divider">
+  <h4 style="font-family: 'Orbitron', monospace; color: var(--sw-gold); font-size: 1rem; margin-bottom: 1rem;">
+    APPEARS IN
+  </h4>
+  <div class="row">
+    <% @person.films.order(:episode_id).each do |film| %>
+      <div class="col-md-4">
+        <%= link_to film_path(film), class: "sw-card film-card" do %>
+          <div class="episode-badge"><%= film.episode_id %></div>
+          <span class="badge-sw">Episode <%= film.episode_id %></span>
+          <div style="color: #fff; font-size: 1rem; margin-top: 0.4rem;"><%= film.title %></div>
+          <div class="card-meta"><%= film.release_date %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<% if @person.starships.any? %>
+  <hr class="section-divider">
+  <h4 style="font-family: 'Orbitron', monospace; color: var(--sw-gold); font-size: 1rem; margin-bottom: 1rem;">
+    PILOTED STARSHIPS
+  </h4>
+  <div class="row">
+    <% @person.starships.each do |ship| %>
+      <div class="col-md-4">
+        <%= link_to starship_path(ship), class: "sw-card" do %>
+          <div class="card-name"><%= ship.name %></div>
+          <div class="card-meta"><%= ship.starship_class %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
