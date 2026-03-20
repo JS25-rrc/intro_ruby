@@ -1,2 +1,66 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<h1 class="page-title">About</h1>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="detail-box">
+      <h5 style="color: var(--sw-gold); font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">DATA SOURCES</h5>
+
+      <p>This app pulls data from five endpoints of the <strong style="color:#fff;">Star Wars API (SWAPI)</strong> at
+        <a href="https://swapi.dev" style="color: var(--sw-gold);">swapi.dev</a>.
+        SWAPI is a free, open, unauthenticated REST API. All endpoints are paginated and fetched in full during seeding.
+      </p>
+
+      <hr class="section-divider">
+
+      <% [
+        ["Source 1 — People", "https://swapi.dev/api/people/",
+          "Star Wars characters with name, birth year, gender, physical attributes, homeworld, and species references. Stored in the people table with foreign keys to planets and species."],
+        ["Source 2 — Planets", "https://swapi.dev/api/planets/",
+          "Planets and celestial bodies with climate, terrain, population, gravity, diameter, and orbital data. Stored in the planets table."],
+        ["Source 3 — Films", "https://swapi.dev/api/films/",
+          "The six main Star Wars films with episode number, director, producer, release date, opening crawl, and arrays of character and starship URLs used to build join table records."],
+        ["Source 4 — Starships", "https://swapi.dev/api/starships/",
+          "Hyperdrive-capable spacecraft with model, class, manufacturer, crew size, and technical specs. Stored in the starships table."],
+        ["Source 5 — Species", "https://swapi.dev/api/species/",
+          "Species types with classification, language, physical traits, and member references. Stored in the species table."]
+      ].each do |title, url, desc| %>
+        <div class="mb-4">
+          <div class="detail-label"><%= title %></div>
+          <p class="mt-1 mb-1"><code style="color: var(--sw-gold); font-size: 0.8rem;"><%= url %></code></p>
+          <p style="margin: 0;"><%= desc %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="detail-box">
+      <h5 style="color: var(--sw-gold); font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">DATABASE RELATIONSHIPS</h5>
+      <ul style="color: var(--sw-text); line-height: 2.2; padding-left: 1.2rem;">
+        <li><strong style="color:#fff;">planets</strong> has many <strong style="color:#fff;">people</strong> (homeworld — one-to-many)</li>
+        <li><strong style="color:#fff;">species</strong> has many <strong style="color:#fff;">people</strong> (one-to-many)</li>
+        <li><strong style="color:#fff;">people</strong> belongs to planet and species; many-to-many with films via film_characters</li>
+        <li><strong style="color:#fff;">films</strong> many-to-many with <strong style="color:#fff;">people</strong> via film_characters join table</li>
+        <li><strong style="color:#fff;">films</strong> many-to-many with <strong style="color:#fff;">starships</strong> via film_starships join table</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="detail-box">
+      <h5 style="color: var(--sw-gold); font-family: 'Orbitron', monospace; font-size: 0.9rem; margin-bottom: 1rem;">TECH STACK</h5>
+      <% [
+        ["Framework", "Ruby on Rails 7"],
+        ["Database", "SQLite3"],
+        ["Pagination", "Kaminari"],
+        ["HTTP Client", "HTTParty"],
+        ["CSS", "Bootstrap 5"],
+        ["Fonts", "Orbitron + Exo 2"],
+        ["Data", "swapi.dev"]
+      ].each do |label, value| %>
+        <div class="row mb-2">
+          <div class="col-6"><span class="detail-label"><%= label %></span></div>
+          <div class="col-6"><span class="detail-value"><%= value %></span></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
