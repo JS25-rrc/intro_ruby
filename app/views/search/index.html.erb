@@ -1,2 +1,64 @@
-<h1>Search#index</h1>
-<p>Find me in app/views/search/index.html.erb</p>
+<h1 class="page-title">Search</h1>
+
+<form action="<%= search_path %>" method="get" class="row g-2 mb-4">
+  <div class="col-md-5">
+    <input type="text" name="q" value="<%= @query %>"
+      placeholder="Search the galaxy..." class="form-control sw-input">
+  </div>
+  <div class="col-md-5">
+    <select name="category" class="form-select sw-input">
+      <option value="people"    <%= 'selected' if @category.blank? || @category == 'people' %>>People</option>
+      <option value="films"     <%= 'selected' if @category == 'films' %>>Films</option>
+      <option value="planets"   <%= 'selected' if @category == 'planets' %>>Planets</option>
+      <option value="starships" <%= 'selected' if @category == 'starships' %>>Starships</option>
+      <option value="species"   <%= 'selected' if @category == 'species' %>>Species</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn-sw w-100">Search</button>
+  </div>
+</form>
+
+<% if @results.present? %>
+  <p style="color: var(--sw-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+    <%= @results.count %> result<%= @results.count == 1 ? '' : 's' %>
+    for "<%= @query %>" in <%= @result_type %>
+  </p>
+  <div class="row">
+    <% @results.each do |result| %>
+      <div class="col-md-4">
+        <% path = case @result_type
+          when "films"     then film_path(result)
+          when "planets"   then planet_path(result)
+          when "starships" then starship_path(result)
+          when "species"   then species_path(result)
+          else                  person_path(result)
+          end %>
+        <%= link_to path, class: "sw-card" do %>
+          <div class="card-name">
+            <%= result.respond_to?(:title) ? result.title : result.name %>
+          </div>
+          <% if result.is_a?(Person) %>
+            <div class="card-meta"><%= result.gender %> &middot; <%= result.birth_year %></div>
+          <% elsif result.is_a?(Film) %>
+            <div class="card-meta">Episode <%= result.episode_id %> &middot; <%= result.release_date %></div>
+          <% elsif result.is_a?(Planet) %>
+            <div class="card-meta"><%= result.climate %> &middot; <%= result.terrain %></div>
+          <% elsif result.is_a?(Starship) %>
+            <div class="card-meta"><%= result.starship_class %></div>
+          <% elsif result.is_a?(Species) %>
+            <div class="card-meta"><%= result.classification %></div>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% elsif @query.present? %>
+  <div class="detail-box text-center" style="padding: 3rem;">
+    <p style="color: var(--sw-muted);">No results found for "<%= @query %>".</p>
+  </div>
+<% else %>
+  <div class="detail-box text-center" style="padding: 3rem;">
+    <p style="color: var(--sw-muted);">Enter a search term above to explore the galaxy.</p>
+  </div>
+<% end %>
